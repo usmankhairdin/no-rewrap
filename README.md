@@ -10,6 +10,8 @@ animation finishes. `no-rewrap` measures each line in its final pose first and o
 - Uses the Web Animations API (`element.animate`).
 - Respects `prefers-reduced-motion`: the heading appears in its final pose at once.
 
+**[Live demo](https://usmankhairdin.github.io/no-rewrap/)**
+
 ## Usage
 
 ```html
@@ -62,7 +64,9 @@ animation is not handled; call `noRewrap` again after a resize).
 
 ## Demo
 
-Serve the folder and open `index.html`:
+Live: https://usmankhairdin.github.io/no-rewrap/ (resize the window and press Replay).
+
+Locally, serve the folder and open `index.html`:
 
 ```
 python -m http.server 5241
