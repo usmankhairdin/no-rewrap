@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>no-rewrap demo - animated headings that keep their line breaks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&display=swap" rel="stylesheet">
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; font-family: system-ui, sans-serif; background: #0b0d14; color: #e9ecf5; }
+  main { max-width: 1100px; margin: 0 auto; padding: 64px 24px; }
+  h1 { font-family: 'Anybody', sans-serif; font-size: clamp(44px, 9vw, 128px); line-height: .98; margin: 0 0 32px; }
+  p { color: #aab2c8; max-width: 60ch; line-height: 1.55; }
+  button { font: inherit; padding: 10px 18px; border-radius: 999px; border: 1px solid #3a4260; background: #161a28; color: #e9ecf5; cursor: pointer; }
+  button:hover { background: #1f2538; }
+  button:focus-visible { outline: 2px solid #7aa2ff; outline-offset: 2px; }
+  a { color: #8fb0ff; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="hero"><span data-line>Every coin</span> <span data-line>in its place.</span></h1>
+  <p>Each line is measured in its final pose before it animates. A line that fits is held on one line with a start pose
+    that also fits; a line that must wrap keeps its final width. Resize the window and replay: the line breaks you see at
+    the end are the line breaks you see on every frame.</p>
+  <p><button id="replay" type="button">Replay</button></p>
+  <p>Background: <a href="https://dev.to/ukdstore/animated-headings-that-never-change-their-line-breaks-3dg2">Animated
+    headings that never change their line breaks</a>.</p>
+</main>
+<script type="module">
+  import { noRewrap } from './no-rewrap.js';
+  const hero = document.getElementById('hero');
+  const run = () => noRewrap(hero, { from: { stretch: 150, weight: 200 }, to: { stretch: 100, weight: 800 } });
+  run();
+  document.getElementById('replay').addEventListener('click', run);
+</script>
+</body>
+</html>
